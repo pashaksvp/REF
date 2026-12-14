@@ -159,7 +159,7 @@ namespace ReverseGanttChart.Services.Subject
                         Description = us.Subject.Description,
                         Color = us.Subject.Color,
                         CreatorName = us.Subject.CreatedBy.FullName,
-                        CurrentUserRole = "Teacher",
+                        CurrentUserRole = RoleNames.Teacher,
                         StudentCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Student),
                         AssistCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Assist),
                         TeacherCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + SubjectCreatorCount,
@@ -178,7 +178,7 @@ namespace ReverseGanttChart.Services.Subject
                         Description = s.Description,
                         Color = s.Color,
                         CreatorName = s.CreatedBy.FullName,
-                        CurrentUserRole = "Teacher",
+                        CurrentUserRole = RoleNames.Teacher,
                         StudentCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Student),
                         AssistCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Assist),
                         TeacherCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + SubjectCreatorCount,
@@ -332,14 +332,14 @@ namespace ReverseGanttChart.Services.Subject
                 if (user != null && user.IsTeacher)
                 {
                     var isTeacherInSubject = await IsUserTeacherInSubjectAsync(currentUserId.Value, subjectId);
-                    subjectDto.CurrentUserRole = isTeacherInSubject ? "Teacher" : "NotEnrolled";
+                    subjectDto.CurrentUserRole = isTeacherInSubject ? RoleNames.Teacher : RoleNames.NotEnrolled;
                 }
                 else
                 {
                     var userSubject = await _context.UserSubjects
                         .FirstOrDefaultAsync(us => us.UserId == currentUserId.Value && us.SubjectId == subjectId);
                     
-                    subjectDto.CurrentUserRole = userSubject?.Role.ToString() ?? "NotEnrolled";
+                    subjectDto.CurrentUserRole = userSubject?.Role.ToString() ?? RoleNames.NotEnrolled;
                 }
             }
 
@@ -451,7 +451,7 @@ namespace ReverseGanttChart.Services.Subject
                     SubjectName = subject.Name,
                     UserId = userId,
                     UserName = user.FullName,
-                    Role = "Creator",
+                    Role = RoleNames.Creator,
                     RoleCode = SubjectRole.Teacher,
                     IsTeacher = true,
                     CanManage = true
@@ -469,7 +469,7 @@ namespace ReverseGanttChart.Services.Subject
                     SubjectName = subject.Name,
                     UserId = userId,
                     UserName = user.FullName,
-                    Role = "NotEnrolled",
+                    Role = RoleNames.NotEnrolled,
                     RoleCode = (SubjectRole?)null,
                     IsTeacher = false,
                     CanManage = false

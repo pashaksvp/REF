@@ -86,7 +86,7 @@ public class TeamsController : ControllerBase
     }
 
     [HttpGet("user/team")]
-    [Authorize(Roles = "Teacher")]
+    [Authorize(Roles = RoleNames.Teacher)]
     public async Task<IActionResult> GetUserTeamInSubject(Guid subjectId, Guid userId)
     {
         var result = await _teamService.GetUserTeamInSubjectAsync(subjectId, userId);

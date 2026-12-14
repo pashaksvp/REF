@@ -40,11 +40,11 @@ public class JwtService
 
         if (user.IsTeacher)
         {
-            claims.Add(new Claim(ClaimTypes.Role, "Teacher"));
+            claims.Add(new Claim(ClaimTypes.Role, RoleNames.Teacher));
         }
         else
         {
-            claims.Add(new Claim(ClaimTypes.Role, "Student"));
+            claims.Add(new Claim(ClaimTypes.Role, RoleNames.Student));
         }
 
         if (!user.IsTeacher)

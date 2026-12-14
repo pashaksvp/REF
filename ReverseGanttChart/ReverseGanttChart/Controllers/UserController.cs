@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ReverseGanttChart.Models;
 using ReverseGanttChart.Services.User;
 
 namespace ReverseGanttChart.Controllers;
@@ -16,7 +17,7 @@ public class UserController : ControllerBase
         _userService = userService;
     }
 
-    [Authorize(Roles = "Teacher")]
+    [Authorize(Roles = RoleNames.Teacher)]
     [HttpGet("all")]
     public async Task<IActionResult> GetAllUsers()
     {
