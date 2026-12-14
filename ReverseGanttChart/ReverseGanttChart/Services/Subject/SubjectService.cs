@@ -7,6 +7,12 @@ namespace ReverseGanttChart.Services.Subject
 {
     public class SubjectService : ISubjectService
     {
+        /// <summary>
+        /// Создатель предмета считается его преподавателем, но не хранится
+        /// в UserSubjects, поэтому добавляется к числу преподавателей отдельно.
+        /// </summary>
+        private const int SubjectCreatorCount = 1;
+
         private readonly ApplicationDbContext _context;
 
         public SubjectService(ApplicationDbContext context)
@@ -156,7 +162,7 @@ namespace ReverseGanttChart.Services.Subject
                         CurrentUserRole = "Teacher",
                         StudentCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Student),
                         AssistCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Assist),
-                        TeacherCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + 1,
+                        TeacherCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + SubjectCreatorCount,
                         CreatedAt = us.Subject.CreatedAt
                     })
                     .ToListAsync();
@@ -175,7 +181,7 @@ namespace ReverseGanttChart.Services.Subject
                         CurrentUserRole = "Teacher",
                         StudentCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Student),
                         AssistCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Assist),
-                        TeacherCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + 1,
+                        TeacherCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + SubjectCreatorCount,
                         CreatedAt = s.CreatedAt
                     })
                     .ToListAsync();
@@ -205,7 +211,7 @@ namespace ReverseGanttChart.Services.Subject
                         CurrentUserRole = us.Role.ToString(),
                         StudentCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Student),
                         AssistCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Assist),
-                        TeacherCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + 1,
+                        TeacherCount = us.Subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + SubjectCreatorCount,
                         CreatedAt = us.Subject.CreatedAt
                     })
                     .ToListAsync();
@@ -228,7 +234,7 @@ namespace ReverseGanttChart.Services.Subject
                     CreatorName = s.CreatedBy.FullName,
                     StudentCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Student),
                     AssistCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Assist),
-                    TeacherCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + 1,
+                    TeacherCount = s.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + SubjectCreatorCount,
                     CreatedAt = s.CreatedAt
                 })
                 .ToListAsync();
@@ -290,7 +296,7 @@ namespace ReverseGanttChart.Services.Subject
                 CreatorName = subject.CreatedBy.FullName,
                 StudentCount = subject.UserSubjects.Count(us => us.Role == SubjectRole.Student),
                 AssistCount = subject.UserSubjects.Count(us => us.Role == SubjectRole.Assist),
-                TeacherCount = subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + 1,
+                TeacherCount = subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + SubjectCreatorCount,
                 CreatedAt = subject.CreatedAt
             };
 
@@ -316,7 +322,7 @@ namespace ReverseGanttChart.Services.Subject
                 CreatorName = subject.CreatedBy.FullName,
                 StudentCount = subject.UserSubjects.Count(us => us.Role == SubjectRole.Student),
                 AssistCount = subject.UserSubjects.Count(us => us.Role == SubjectRole.Assist),
-                TeacherCount = subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + 1,
+                TeacherCount = subject.UserSubjects.Count(us => us.Role == SubjectRole.Teacher) + SubjectCreatorCount,
                 CreatedAt = subject.CreatedAt
             };
 
