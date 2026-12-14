@@ -170,7 +170,7 @@ namespace ReverseGanttChart.Services.Project
                     tp.CompletedByName,
                     tp.CompletedStageCount,
                     tp.TotalStageCount,
-                    Progress = tp.TotalStageCount > 0 ? (double)tp.CompletedStageCount / tp.TotalStageCount * 100 : 0
+                    Progress = ProgressCalculator.CalculatePercent(tp.CompletedStageCount, tp.TotalStageCount)
                 }).ToList()
             }).ToList();
 
@@ -226,7 +226,7 @@ namespace ReverseGanttChart.Services.Project
                     tp.CompletedByName,
                     tp.CompletedStageCount,
                     tp.TotalStageCount,
-                    Progress = tp.TotalStageCount > 0 ? (double)tp.CompletedStageCount / tp.TotalStageCount * 100 : 0
+                    Progress = ProgressCalculator.CalculatePercent(tp.CompletedStageCount, tp.TotalStageCount)
                 }).ToList()
             };
 
@@ -533,7 +533,7 @@ namespace ReverseGanttChart.Services.Project
                 TaskProgress = t.TaskProgress,
                 t.CompletedStages,
                 t.TotalStages,
-                Progress = t.TotalStages > 0 ? (double)t.CompletedStages / t.TotalStages * 100 : 0,
+                Progress = ProgressCalculator.CalculatePercent(t.CompletedStages, t.TotalStages),
             }).ToList();
 
             var overallProgress = tasksDto.Any() ? tasksDto.Average(t => t.Progress) : 0;
@@ -619,7 +619,7 @@ namespace ReverseGanttChart.Services.Project
 
             var completedStages = stages.Count(s => s.Progress != null && s.Progress.IsCompleted);
             var totalStages = stages.Count;
-            var progress = totalStages > 0 ? (double)completedStages / totalStages * 100 : 0;
+            var progress = ProgressCalculator.CalculatePercent(completedStages, totalStages);
             
             var result = new
             {
@@ -851,18 +851,6 @@ namespace ReverseGanttChart.Services.Project
                         .Count(tsp => tsp.Stage.TaskId == taskId && tsp.TeamId == team.Id && tsp.IsCompleted),
                     TotalStageCount = _context.TaskStages.Count(s => s.TaskId == taskId)
                 }).ToListAsync();
-
-            var teamProgressWithProgress = teamProgress.Select(tp => new
-            {
-                tp.TeamId,
-                tp.TeamName,
-                tp.Status,
-                tp.CompletedDate,
-                tp.CompletedByName,
-                tp.CompletedStageCount,
-                tp.TotalStageCount,
-                Progress = tp.TotalStageCount > 0 ? (double)tp.CompletedStageCount / tp.TotalStageCount * 100 : 0
-            }).ToList();
 
             return new ProjectTaskDto
             {

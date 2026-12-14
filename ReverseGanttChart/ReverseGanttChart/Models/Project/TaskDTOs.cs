@@ -46,7 +46,7 @@ namespace ReverseGanttChart.Models.Project
             public string CompletedByName { get; set; }
             public int CompletedStageCount { get; set; }
             public int TotalStageCount { get; set; }
-            public double Progress => TotalStageCount > 0 ? (double)CompletedStageCount / TotalStageCount * 100 : 0;
+            public double Progress => ProgressCalculator.CalculatePercent(CompletedStageCount, TotalStageCount);
         }
     }
 }
