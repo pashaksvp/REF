@@ -305,7 +305,9 @@ namespace ReverseGanttChart.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<bool>("IsTeacher")
-                        .HasColumnType("tinyint(1)");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false);
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
