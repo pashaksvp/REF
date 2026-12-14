@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ReverseGanttChart.Models;
 using ReverseGanttChart.Services;
+using ReverseGanttChart.Services.JWT;
 
 namespace ReverseGanttChart.Controllers;
 
@@ -56,7 +57,7 @@ public class AuthController : ControllerBase
     [HttpPut("/profile/edit")]
     public async Task<IActionResult> EditProfile(EditProfileDto request)
     {
-        var userIdClaim = User.FindFirst("Id")?.Value;
+        var userIdClaim = User.FindFirst(AppClaimTypes.UserId)?.Value;
         if (string.IsNullOrEmpty(userIdClaim))
             return Unauthorized("Invalid token: User ID not found.");
 

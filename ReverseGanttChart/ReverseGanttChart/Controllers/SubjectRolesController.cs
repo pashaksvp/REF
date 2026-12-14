@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ReverseGanttChart.Services.Subject;
+using ReverseGanttChart.Services.JWT;
 
 namespace ReverseGanttChart.Controllers;
 
@@ -19,7 +20,7 @@ public class SubjectRolesController : ControllerBase
     [HttpPut("grant-assist")]
     public async Task<IActionResult> GrantAssistRole(Guid subjectId, Guid userId)
     {
-        var currentUserId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var currentUserId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _subjectService.GrantAssistRoleAsync(subjectId, userId, currentUserId);
         return Ok(result);
     }
@@ -27,7 +28,7 @@ public class SubjectRolesController : ControllerBase
     [HttpPut("revoke-assist")]
     public async Task<IActionResult> RevokeAssistRole(Guid subjectId, Guid userId)
     {
-        var currentUserId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var currentUserId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _subjectService.RevokeAssistRoleAsync(subjectId, userId, currentUserId);
         return Ok(result);
     }

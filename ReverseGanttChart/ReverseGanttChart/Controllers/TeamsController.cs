@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ReverseGanttChart.Models;
 using ReverseGanttChart.Services.Team;
+using ReverseGanttChart.Services.JWT;
 
 [ApiController]
 [Route("[controller]")]
@@ -18,7 +19,7 @@ public class TeamsController : ControllerBase
     [HttpPost("create")]
     public async Task<IActionResult> CreateTeam(Guid subjectId, [FromBody] CreateTeamDto request)
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _teamService.CreateTeamAsync(subjectId, request, userId);
         return result;
     }
@@ -40,7 +41,7 @@ public class TeamsController : ControllerBase
     [HttpPut("edit")]
     public async Task<IActionResult> EditTeam(Guid teamId, [FromBody] EditTeamDto request)
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _teamService.EditTeamAsync(teamId, request, userId);
         return result;
     }
@@ -48,7 +49,7 @@ public class TeamsController : ControllerBase
     [HttpDelete("delete")]
     public async Task<IActionResult> DeleteTeam(Guid teamId)
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _teamService.DeleteTeamAsync(teamId, userId);
         return result;
     }
@@ -56,7 +57,7 @@ public class TeamsController : ControllerBase
     [HttpPost("join")]
     public async Task<IActionResult> JoinTeam(Guid teamId, [FromBody] JoinTeamDto request)
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _teamService.JoinTeamAsync(teamId, request, userId);
         return result;
     }
@@ -64,7 +65,7 @@ public class TeamsController : ControllerBase
     [HttpPost("leave")]
     public async Task<IActionResult> LeaveTeam(Guid teamId)
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _teamService.LeaveTeamAsync(teamId, userId);
         return result;
     }
@@ -72,7 +73,7 @@ public class TeamsController : ControllerBase
     [HttpDelete("members/remove")]
     public async Task<IActionResult> RemoveTeamMember(Guid teamId, Guid memberUserId)
     {
-        var currentUserId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var currentUserId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _teamService.RemoveTeamMemberAsync(teamId, memberUserId, currentUserId);
         return result;
     }
@@ -80,7 +81,7 @@ public class TeamsController : ControllerBase
     [HttpGet("my-team")]
     public async Task<IActionResult> GetMyTeamInSubject(Guid subjectId)
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _teamService.GetUserTeamInSubjectAsync(subjectId, userId);
         return result;
     }

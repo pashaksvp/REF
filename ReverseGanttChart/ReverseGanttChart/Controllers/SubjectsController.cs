@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ReverseGanttChart.Models;
 using ReverseGanttChart.Services.Subject;
+using ReverseGanttChart.Services.JWT;
 
 namespace ReverseGanttChart.Controllers;
 
@@ -20,7 +21,7 @@ public class SubjectsController : ControllerBase
     [HttpPost("create")]
     public async Task<IActionResult> CreateSubject([FromBody] CreateSubjectDto request)
     {
-        var teacherId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var teacherId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _subjectService.CreateSubjectAsync(teacherId, request);
         return Ok(result);
     }
@@ -28,7 +29,7 @@ public class SubjectsController : ControllerBase
     [HttpPost("join")]
     public async Task<IActionResult> JoinSubject([FromBody] JoinSubjectDto request)
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _subjectService.JoinSubjectAsync(userId, request.SubjectId);
         return Ok(result);
     }
@@ -36,7 +37,7 @@ public class SubjectsController : ControllerBase
     [HttpGet("my-subjects")]
     public async Task<IActionResult> GetMySubjects()
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var subjects = await _subjectService.GetUserSubjectsAsync(userId);
         return Ok(subjects);
     }
@@ -75,7 +76,7 @@ public class SubjectsController : ControllerBase
     [HttpGet("my-role")]
     public async Task<IActionResult> GetMyRoleInSubject(Guid subjectId)
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _subjectService.GetUserRoleInSubjectAsync(subjectId, userId);
         return result;
     }

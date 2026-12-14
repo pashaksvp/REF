@@ -31,8 +31,8 @@ public class JwtService
 
         var claims = new List<Claim>
         {
-            new Claim("Id", user.Id.ToString()),
-            new Claim("IsTeacher", user.IsTeacher.ToString()),
+            new Claim(AppClaimTypes.UserId, user.Id.ToString()),
+            new Claim(AppClaimTypes.IsTeacher, user.IsTeacher.ToString()),
             new Claim(JwtRegisteredClaimNames.Sub, user.FullName ?? string.Empty),
             new Claim(JwtRegisteredClaimNames.Email, user.Email ?? string.Empty),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
@@ -56,12 +56,12 @@ public class JwtService
 
             foreach (var userSubject in userSubjects)
             {
-                claims.Add(new Claim($"Subject_{userSubject.SubjectId}_Role", userSubject.Role.ToString()));
+                claims.Add(new Claim(AppClaimTypes.SubjectRole(userSubject.SubjectId), userSubject.Role.ToString()));
             }
 
             if (userSubjects.Any(us => us.Role == SubjectRole.Assist))
             {
-                claims.Add(new Claim("IsAssist", "true"));
+                claims.Add(new Claim(AppClaimTypes.IsAssist, "true"));
             }
         }
 

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ReverseGanttChart.Models;
 using ReverseGanttChart.Services.User;
+using ReverseGanttChart.Services.JWT;
 
 namespace ReverseGanttChart.Controllers;
 
@@ -28,7 +29,7 @@ public class UserController : ControllerBase
     [HttpGet("profile")]
     public async Task<IActionResult> GetUserProfile()
     {
-        var userId = Guid.Parse(User.FindFirst("Id")?.Value);
+        var userId = Guid.Parse(User.FindFirst(AppClaimTypes.UserId)?.Value);
         var result = await _userService.GetUserProfileAsync(userId);
         return result;
     }
